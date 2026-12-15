@@ -1,19 +1,43 @@
 # Hangwall
 
-Preview an Instagram profile (mobile app) before publishing. Everything stays in the browser, nothing is sent to a server.
+Preview and plan your Instagram profile before you post. Everything runs in your browser: your photos and videos are never uploaded.
+
+![Hangwall: a phone preview of an Instagram profile next to the editing panel](docs/screenshot.png)
+
+## Features
+
+- **Grid**: drop photos and videos, drag to reorder, pin up to 3 posts, adjust each 3:4 thumbnail
+- **Posts**: open any post as it looks in the app, including reels and carousels (portrait, landscape or mixed)
+- **Profile**: picture, name, username, bio, link, verified badge and follower counts
+- **Planning**: reserved slots for upcoming posts, captions, video covers, undo/redo
+- **Sharing**: light and dark themes, PNG export of the whole profile, project files to switch computers
+
+Your work is saved automatically in the browser. Use **Save project** to keep a `.hangwall` backup: clearing your browser data erases the rest.
+
+## Getting started
+
+Requires a recent version of Node.js (developed with Node 22).
 
 ```sh
 npm install
-npm run dev      # development
-npm run build    # static site in dist/
-npm run preview  # try the build
+npm run dev
 ```
 
-`dist/` must be served by a web server (any static host works, sub-folders included); opening it through `file://` does not work.
+`npm run build` creates a static site in `dist/`, ready for any static host, sub-folders included.
 
-## Where to change what
+## Good to know
 
-- `src/lib/model.ts`: Instagram rules (3:4 grid, 3 pins, 20 items per carousel, feed ratios)
-- `src/phone/`: replica of the app
+- Chrome cannot read HEIC photos (the iPhone default). Convert them to JPEG, or use Safari.
+- Photos are resized to 1080 px wide, so keep your originals.
+
+## Code
+
+React, TypeScript and Vite.
+
+- `src/lib/model.ts`: Instagram rules (ratios, pin and carousel limits)
+- `src/phone/`: replica of the Instagram app
 - `src/panel/`: editing panel
-- `src/lib/project.ts`: `.hangwall` file format (files saved as `.instagrid`, the former name, still open)
+
+---
+
+Not affiliated with Instagram or Meta.
