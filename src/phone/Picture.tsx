@@ -1,4 +1,5 @@
-import { blobUrl } from '../lib/blobs'
+import { useReducer, useRef } from 'react'
+import { blobUrl, renewUrl } from '../lib/blobs'
 import { useStore } from '../lib/store'
 import { CENTER, type Crop, type Picture as Pic } from '../lib/model'
 
@@ -10,14 +11,34 @@ export function placement(pic: Pic, ratio: number, crop: Crop) {
   return { width, height, left: (1 - width) * crop.x, top: (1 - height) * crop.y }
 }
 
+const MAX_RETRIES = 2
+
+/** URL of a stored media, with the handlers that renew it when it stops working. */
+export function useBlobUrl(id: string) {
+  const [, refresh] = useReducer((n: number) => n + 1, 0)
+  const retries = useRef(0)
+  const url = blobUrl(id)
+  return {
+    url,
+    onLoad: () => { retries.current = 0 },
+    onError: () => {
+      if (!url || retries.current++ >= MAX_RETRIES) return
+      renewUrl(id, url).then(refresh, () => {})
+    },
+  }
+}
+
 const pct = (n: number) => `${n * 100}%`
 
 /** The parent must be positioned, clip its overflow, and have the given ratio. */
 export function Picture({ pic, ratio, crop = CENTER }: { pic: Pic; ratio: number; crop?: Crop }) {
   const p = placement(pic, ratio, crop)
+  const { url, onLoad, onError } = useBlobUrl(pic.blobId)
   return (
     <img
-      src={blobUrl(pic.blobId)}
+      src={url}
+      onLoad={onLoad}
+      onError={onError}
       alt=""
       draggable={false}
       style={{ position: 'absolute', maxWidth: 'none', width: pct(p.width), height: pct(p.height), left: pct(p.left), top: pct(p.top) }}

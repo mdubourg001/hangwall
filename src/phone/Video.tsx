@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
-import { blobUrl } from '../lib/blobs'
 import type { Media } from '../lib/model'
 import { Muted, Sound } from './icons'
+import { useBlobUrl } from './Picture'
 
 /** Plays while on screen, muted until asked otherwise. */
 export function Video({ media, fit = 'cover' }: { media: Media; fit?: 'cover' | 'contain' }) {
   const ref = useRef<HTMLVideoElement>(null)
   const [muted, setMuted] = useState(true)
+  const file = useBlobUrl(media.fileId ?? '')
+  const poster = useBlobUrl(media.poster.blobId)
   useEffect(() => {
     const v = ref.current!
     const io = new IntersectionObserver(
@@ -20,8 +22,10 @@ export function Video({ media, fit = 'cover' }: { media: Media; fit?: 'cover' | 
     <>
       <video
         ref={ref}
-        src={media.fileId && blobUrl(media.fileId)}
-        poster={blobUrl(media.poster.blobId)}
+        src={file.url}
+        onLoadedData={file.onLoad}
+        onError={file.onError}
+        poster={poster.url}
         muted={muted}
         loop
         playsInline
