@@ -5,7 +5,7 @@ body { margin: 0; background: var(--stage); color: var(--ink); font: 14px/20px -
 .stage { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px 16px 24px; overflow: auto; }
 .stage-bar { display: flex; align-items: center; gap: 16px; min-height: 36px; }
 .wordmark { color: #ec8a68; font: 400 18px/24px 'Iowan Old Style', Palatino, 'Palatino Linotype', Georgia, serif; letter-spacing: -.01em; }
-.stage-title { display: none; }
+.stage-logo { display: none; }
 .hint { margin: 0; color: var(--soft); font-size: 13px; }
 
 .credit { flex: none; color: var(--soft); font-size: 12px; text-align: center; }
@@ -114,7 +114,7 @@ input[type='range'] { width: 100%; margin: 4px 0; accent-color: var(--ink); }
   .hint { display: none; } .panel .hint { display: block; }
   body { --stage: #fff; }
   .stage { gap: 0; height: 100dvh; padding: 0; overflow: hidden; }
-  .stage-title { display: block; }
+  .stage-logo { display: block; }
   .stage-bar { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; flex: none; max-width: none; padding: 8px 16px; border-bottom: 1px solid var(--rule); }
   .stage-bar .segmented { justify-self: start; }
   .credit { width: 100%; padding: 2px 16px 6px; font-size: 11px; }

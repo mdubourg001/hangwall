@@ -146,7 +146,7 @@ export function App() {
               </button>
             ))}
           </div>
-          <span className="wordmark stage-title">hangwall</span>
+          <img className="stage-logo" src="./favicon.svg" alt="Hangwall" width={32} height={32} />
           <p className="hint">Drag a post to move it, click to open it.</p>
           <button ref={openRef} type="button" className="btn primary drawer-only" aria-expanded={panelOpen} aria-controls="panel" onClick={() => useStore.setState({ panelOpen: true })}>Edit</button>
         </div>
