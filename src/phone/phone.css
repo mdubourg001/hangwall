@@ -1,5 +1,5 @@
 .phone {
-  width: 417px; max-width: 100%; height: min(876px, 100dvh - 96px); min-height: 560px;
+  width: 417px; max-width: 100%; height: min(876px, 100dvh - 128px); min-height: 560px;
   padding: 12px; border-radius: 62px; background: #101113; flex-shrink: 0;
   box-shadow: 0 0 0 2px #4b4d52, 0 30px 60px -20px rgb(20 22 26 / .45);
 }

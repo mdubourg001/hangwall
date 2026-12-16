@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { domToBlob } from 'modern-screenshot'
+import { Credit } from './Credit'
 import { addPosts } from './lib/media'
 import { emptyDoc } from './lib/model'
 import { download, packProject, unpackProject } from './lib/project'
@@ -140,6 +141,7 @@ export function App() {
           <button ref={openRef} type="button" className="btn primary drawer-only" aria-expanded={panelOpen} aria-controls="panel" onClick={() => useStore.setState({ panelOpen: true })}>Edit</button>
         </div>
         <Phone />
+        <Credit />
       </main>
 
       {panelOpen && <div className="backdrop drawer-only" onClick={closePanel} />}
