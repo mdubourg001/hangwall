@@ -111,3 +111,11 @@
 .export-sheet { position: fixed; left: -10000px; top: 0; width: 393px; }
 .export-sheet .ig { height: auto; border-radius: 0; padding-top: 8px; overflow: visible; }
 @media (prefers-reduced-motion: reduce) { .over { animation: none; } }
+
+/* On a real phone: no frame, and the device already shows its own status bar and home indicator. */
+@media (max-width: 480px) {
+  .phone { flex: 1; width: 100%; height: auto; min-height: 0; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+  .phone .ig { border-radius: 0; }
+  .statusbar, .home-indicator { display: none; }
+  .navbar { height: 48px; padding-bottom: 0; }
+}

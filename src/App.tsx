@@ -137,6 +137,7 @@ export function App() {
               </button>
             ))}
           </div>
+          <span className="wordmark stage-title">hangwall</span>
           <p className="hint">Drag a post to move it, click to open it.</p>
           <button ref={openRef} type="button" className="btn primary drawer-only" aria-expanded={panelOpen} aria-controls="panel" onClick={() => useStore.setState({ panelOpen: true })}>Edit</button>
         </div>
@@ -147,7 +148,7 @@ export function App() {
       {panelOpen && <div className="backdrop drawer-only" onClick={closePanel} />}
       <aside id="panel" className="panel" data-open={panelOpen}>
         <header className="panel-head">
-          <h1>Hangwall</h1>
+          <h1 className="wordmark">hangwall</h1>
           <button type="button" className="btn icon" aria-label="Undo" title="Undo (Cmd+Z)" disabled={!past.length} onClick={undo}>↩</button>
           <button type="button" className="btn icon" aria-label="Redo" title="Redo (Cmd+Shift+Z)" disabled={!future.length} onClick={redo}>↪</button>
           <button type="button" className="btn primary" disabled={exporting} onClick={() => setExporting(true)}>{exporting ? 'Exporting…' : 'Export PNG'}</button>
