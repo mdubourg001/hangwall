@@ -25,6 +25,10 @@ npm run dev
 
 `npm run build` creates a static site in `dist/`, ready for any static host, sub-folders included.
 
+## Install
+
+Hangwall can be installed as an app and then works offline: on iPhone, Share then "Add to Home Screen" in Safari; in Chrome, the install icon in the address bar.
+
 ## Good to know
 
 - Chrome cannot read HEIC photos (the iPhone default). Convert them to JPEG, or use Safari.

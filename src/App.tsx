@@ -118,12 +118,21 @@ function useGlobalEvents() {
   return dropping
 }
 
+/** Keeps the system bar around the installed app in line with the page, which follows the previewed theme on mobile. */
+function useThemeColor() {
+  useEffect(() => {
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+    if (meta) meta.content = getComputedStyle(document.body).backgroundColor
+  })
+}
+
 export function App() {
   const { ready, doc, past, future, tab, panelOpen, busy, notice } = useStore()
   const [exporting, setExporting] = useState(false)
   const dropping = useGlobalEvents()
   const { openRef, closeRef } = useDrawer(panelOpen)
   useEffect(() => void start(), [])
+  useThemeColor()
   if (!ready) return null
 
   return (
