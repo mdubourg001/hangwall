@@ -12,6 +12,8 @@ interface State {
   future: Doc[]
   selectedId: string | null
   tab: 'profile' | 'posts'
+  /** Narrow screens only: the panel is a drawer there. */
+  panelOpen: boolean
   /** Screens opened inside the phone. */
   feedId: string | null
   reelId: string | null
@@ -26,6 +28,7 @@ export const useStore = create<State>(() => ({
   future: [],
   selectedId: null,
   tab: 'profile',
+  panelOpen: false,
   feedId: null,
   reelId: null,
   busy: null,

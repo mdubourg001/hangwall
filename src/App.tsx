@@ -56,6 +56,26 @@ async function openProject([file]: File[]) {
   useStore.setState({ busy: null })
 }
 
+const closePanel = () => useStore.setState({ panelOpen: false })
+
+/** Moves the focus in and out of the drawer, and closes it when the layout gets wide enough for both columns. */
+function useDrawer(open: boolean) {
+  const openRef = useRef<HTMLButtonElement>(null)
+  const closeRef = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (!open) return
+    const trigger = openRef.current
+    closeRef.current?.focus()
+    const wide = window.matchMedia('(min-width: 901px)')
+    wide.addEventListener('change', closePanel)
+    return () => {
+      wide.removeEventListener('change', closePanel)
+      trigger?.focus()
+    }
+  }, [open])
+  return { openRef, closeRef }
+}
+
 const isFileDrag = (e: DragEvent) => !!e.dataTransfer?.types.includes('Files')
 
 function useGlobalEvents() {
@@ -66,8 +86,9 @@ function useGlobalEvents() {
       window.addEventListener(type, fn, { signal: ctrl.signal })
     on('keydown', (e) => {
       if (e.key === 'Escape' && !e.defaultPrevented) {
-        const { reelId } = useStore.getState()
-        useStore.setState(reelId ? { reelId: null } : { feedId: null })
+        const { reelId, panelOpen } = useStore.getState()
+        if (panelOpen) closePanel()
+        else useStore.setState(reelId ? { reelId: null } : { feedId: null })
       }
       if (!(e.metaKey || e.ctrlKey) || e.altKey) return
       const k = e.key.toLowerCase()
@@ -97,15 +118,16 @@ function useGlobalEvents() {
 }
 
 export function App() {
-  const { ready, doc, past, future, tab, busy, notice } = useStore()
+  const { ready, doc, past, future, tab, panelOpen, busy, notice } = useStore()
   const [exporting, setExporting] = useState(false)
   const dropping = useGlobalEvents()
+  const { openRef, closeRef } = useDrawer(panelOpen)
   useEffect(() => void start(), [])
   if (!ready) return null
 
   return (
     <div className="app">
-      <main className="stage">
+      <main className="stage" inert={panelOpen}>
         <div className="stage-bar">
           <div className="segmented" role="group" aria-label="Preview theme">
             {(['light', 'dark'] as const).map((t) => (
@@ -115,20 +137,25 @@ export function App() {
             ))}
           </div>
           <p className="hint">Drag a post to move it, click to open it.</p>
+          <button ref={openRef} type="button" className="btn primary drawer-only" aria-expanded={panelOpen} aria-controls="panel" onClick={() => useStore.setState({ panelOpen: true })}>Edit</button>
         </div>
         <Phone />
       </main>
 
-      <aside className="panel">
+      {panelOpen && <div className="backdrop drawer-only" onClick={closePanel} />}
+      <aside id="panel" className="panel" data-open={panelOpen}>
         <header className="panel-head">
           <h1>Hangwall</h1>
           <button type="button" className="btn icon" aria-label="Undo" title="Undo (Cmd+Z)" disabled={!past.length} onClick={undo}>↩</button>
           <button type="button" className="btn icon" aria-label="Redo" title="Redo (Cmd+Shift+Z)" disabled={!future.length} onClick={redo}>↪</button>
           <button type="button" className="btn primary" disabled={exporting} onClick={() => setExporting(true)}>{exporting ? 'Exporting…' : 'Export PNG'}</button>
         </header>
-        <div className="segmented wide" role="group" aria-label="Section to edit">
-          <button type="button" aria-pressed={tab === 'profile'} onClick={() => useStore.setState({ tab: 'profile' })}>Profile</button>
-          <button type="button" aria-pressed={tab === 'posts'} onClick={() => useStore.setState({ tab: 'posts' })}>Posts</button>
+        <div className="panel-tabs">
+          <div className="segmented" role="group" aria-label="Section to edit">
+            <button type="button" aria-pressed={tab === 'profile'} onClick={() => useStore.setState({ tab: 'profile' })}>Profile</button>
+            <button type="button" aria-pressed={tab === 'posts'} onClick={() => useStore.setState({ tab: 'posts' })}>Posts</button>
+          </div>
+          <button ref={closeRef} type="button" className="btn icon drawer-only" aria-label="Close panel" onClick={closePanel}>×</button>
         </div>
         <div className="panel-body">{tab === 'profile' ? <ProfileForm /> : <PostsPanel />}</div>
         <footer className="panel-foot">

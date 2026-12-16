@@ -16,6 +16,7 @@ export function openPost(post: Post) {
   useStore.setState({
     selectedId: post.id,
     tab: 'posts',
+    panelOpen: false,
     ...(isReel(post) ? { reelId: post.id } : { feedId: post.id }),
   })
 }
